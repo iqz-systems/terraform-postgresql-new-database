@@ -13,7 +13,7 @@ The caller must [configure](https://registry.terraform.io/providers/cyrilgdn/pos
 ```hcl
 module "app_db" {
   source          = "iqz-systems/new-database/postgresql"
-  version         = "5.1.0"
+  version         = "5.2.0"
   username        = "app_db_user"
   db_name         = "app_db"
   password_length = 32
@@ -31,7 +31,7 @@ A read-write application role and a read-only reporting role:
 ```hcl
 module "app_db" {
   source   = "iqz-systems/new-database/postgresql"
-  version  = "5.1.0"
+  version  = "5.2.0"
   username = "app_db_owner"
   db_name  = "app_db"
 
@@ -57,7 +57,7 @@ A group role that cannot log in, to which other roles can be added as members ou
 ```hcl
 module "app_db" {
   source   = "iqz-systems/new-database/postgresql"
-  version  = "5.1.0"
+  version  = "5.2.0"
   username = "app_db_owner"
   db_name  = "app_db"
 
@@ -121,7 +121,7 @@ An empty list for tables, sequences or functions creates no grant and no default
 - `db_password` string, sensitive
   - The password associated with the user for the database.
 - `schemas` map of objects
-  - The created schema objects, keyed by schema name.
+  - The created schemas, keyed by schema name. Each object has `id`, `name`, `owner` and `database`. The provider's deprecated `policy` block is deliberately not exposed, so using this module no longer triggers a deprecation warning.
 - `roles` map of objects, sensitive
   - The additional roles, keyed by role name. Each object has `name` and `password`. `password` is `null` for roles without login.
 
