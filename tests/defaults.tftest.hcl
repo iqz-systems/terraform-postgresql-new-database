@@ -50,4 +50,14 @@ run "defaults_plan_only_existing_resources" {
     condition     = length(output.roles) == 0
     error_message = "The roles output must be empty by default."
   }
+
+  assert {
+    condition     = toset(keys(output.schemas)) == toset(["app", "audit"]) && output.schemas["app"].name == "app" && output.schemas["app"].owner == "owner_user" && output.schemas["app"].database == "app_db"
+    error_message = "The schemas output must expose name, owner and database per schema."
+  }
+
+  assert {
+    condition     = toset(keys(output.schemas["app"])) == toset(["id", "name", "owner", "database"])
+    error_message = "The schemas output must not expose the provider's deprecated attributes."
+  }
 }

@@ -17,9 +17,9 @@ output "db_password" {
 }
 
 output "schemas" {
-  value       = postgresql_schema.schema
+  value       = { for key, s in postgresql_schema.schema : key => { id = s.id, name = s.name, owner = s.owner, database = s.database } }
   sensitive   = false
-  description = "Created schema objects."
+  description = "The created schemas, keyed by schema name. Each object has id, name, owner and database."
 }
 
 output "roles" {
